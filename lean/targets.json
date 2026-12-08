@@ -9,5 +9,39 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-103906-CF90-ChavezCompleteMultipartiteCHSFixedPartsExtrema",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a complete $r$-partite graph $G$ with adjacency eigenvalues $\\lambda_1,\\ldots,\\lambda_n$ counted with multiplicity, its complete homogeneous symmetric (CHS) norm is\n\n$$\n\\|G\\|_{2m}=h_{2m}(\\lambda_1,\\ldots,\\lambda_n)^{1/(2m)},\n$$\n\nwhere $h_{2m}$ is the complete homogeneous symmetric polynomial of degree $2m$. For fixed $n,r,m$, let $G_{\\min}$ have one part of size $n-r+1$ and $r-1$ singleton parts. Let $G_{\\max}$ have $s$ parts of size $q+1$ and $r-s$ parts of size $q$, where $q=\\lfloor n/r\\rfloor$ and $s=n\\bmod r$.\n\nIs it true that for every admissible $G$,\n\n$$\n\\|G_{\\min}\\|_{2m}\\le \\|G\\|_{2m}\\le \\|G_{\\max}\\|_{2m},\n$$\n\nwith equality in each bound exactly when the multiset of part sizes agrees with that of the corresponding endpoint? Both endpoint graphs must belong to the family.",
+          "title": "Chávez et al. Problem 3 on CHS norm extrema of complete multipartite graphs with a fixed part count",
+          "value": "The classification gives both extremal graph types and all equality cases at every positive even degree while prescribing the order and the number of parts."
+        },
+        "zh": {
+          "statement": "设完全 $r$ 部图 $G$ 的邻接矩阵特征值为 $\\lambda_1,\\ldots,\\lambda_n$，按重数计。其完全齐次对称（CHS）范数定义为\n\n$$\n\\|G\\|_{2m}=h_{2m}(\\lambda_1,\\ldots,\\lambda_n)^{1/(2m)},\n$$\n\n其中 $h_{2m}$ 是 $2m$ 次完全齐次对称多项式。固定 $n,r,m$，设 $G_{\\min}$ 有一个大小为 $n-r+1$ 的部和 $r-1$ 个单点部。设 $G_{\\max}$ 有 $s$ 个大小为 $q+1$ 的部和 $r-s$ 个大小为 $q$ 的部，其中 $q=\\lfloor n/r\\rfloor$，$s=n\\bmod r$。\n\n是否对每个满足假设的 $G$ 均有\n\n$$\n\\|G_{\\min}\\|_{2m}\\le \\|G\\|_{2m}\\le \\|G_{\\max}\\|_{2m},\n$$\n\n且每侧取等当且仅当该图的部大小多重集与对应端点图相同？两个端点图均须属于该图族。",
+          "title": "Chávez 等人的问题 3 中固定部数的完全多部图的完全齐次对称范数极值",
+          "value": "给定图的阶与部数，该命题确定每个正偶次数下的两种极值图及全部取等情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ángel Chávez",
+          "Sarah Fullerton",
+          "Sam LaFortune",
+          "Keyron Linarez",
+          "Nethmin Liyanage",
+          "Justin Son",
+          "Tyler Ting"
+        ],
+        "locator": "arXiv:2311.04689v3, §8, Problem 3 (p. 15), complete multipartite branch with the part count fixed. CHS norm definition in §1.1 (p. 2).",
+        "path": "README.md",
+        "prior_credit": "Chávez, Fullerton, LaFortune, Linarez, Liyanage, Son and Ting posed Problem 3 and proved the closed-walk expansion in Proposition 7.1 and the universal connected-graph upper bound in Theorem 1.11(a). Proposition 3.6(b) in their paper gives the norm of complete bipartite graphs and implies both endpoints for two parts. Bouthat, Chávez and Sheng also give the balanced upper endpoint over all connected bipartite graphs in Theorem 4.2. TrureTuring proves both fixed-part-count bounds and the two necessary equality conditions in MultipartiteCHS.Result.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1. The Lean adaptation verifies endpoint admissibility and equality under relabeling of parts.",
+        "revision": "8efd849c59abe6668c88e2e1d749a27780692691",
+        "sha256": "ab210e96a3efbd4567ab9b40891956d2ecc948677ff299f17768c4c54ad63f62"
+      },
+      "state": "preparing",
+      "target_digest": "0ae5188c9e2ce81e03490f9728be5021e15d7ac1be8e430fe99c666288537181"
+    }
+  }
 }
