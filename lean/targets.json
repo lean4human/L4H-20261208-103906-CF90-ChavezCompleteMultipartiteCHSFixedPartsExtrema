@@ -24,6 +24,30 @@
           "value": "给定图的阶与部数，该命题确定每个正偶次数下的两种极值图及全部取等情形。"
         }
       },
+      "review": {
+        "boundary_cases": "At r = n the endpoints coincide and all parts are singletons. At r = 2 the family is complete bipartite. If n is divisible by r every balanced part has size n / r. At m = 1 the degree is two. All these cases are included.",
+        "correspondence": {
+          "conclusion": "The concentrated graph attains the lower endpoint and the balanced graph attains the upper endpoint. Each bound is an equality exactly for the corresponding part-size multiset.",
+          "correspondence": "Every complete multipartite graph with the prescribed positive sizes is represented up to vertex relabeling by the disjoint union model. Permuting the parts preserves the spectrum and the norm. The exact frozen Lean bytes express each clause of the frozen statement.",
+          "definitions": "Complete multipartite adjacency, adjacency eigenvalues with multiplicity, the complete homogeneous polynomial, and its positive even root agree with the source definitions.",
+          "hypotheses": "The counts r, n, m and a i are natural numbers, with 2 ≤ r ≤ n, m ≥ 1 and every a i positive. The finite vertex set is the disjoint union of r parts with total size n. The adjacency eigenvalues and CHS norm are real.",
+          "reviewer": "site-review-3nLyQUEeFgt7nO40UhmBs8tZwhuvjQqY73zgTikJRvc",
+          "scope": "The frozen manuscript explicitly fixes the positive part count r in the complete multipartite family of Problem 3. Its endpoint classification addresses every n ≥ r ≥ 2 and each positive even degree. The source notes describe the variable-part-count extrema in prose. Problem 1, Problem 2, and the regular and unicyclic graph families in Problem 3 have separate scopes.",
+          "source_statement": "arXiv:2311.04689v3, §8 Problem 3, p. 15, and §1.1 Theorem 1.4, p. 2. Problem 3 asks for CHS extrema in graph families including complete multipartite graphs. The frozen statement specifies fixed-order and fixed-part-count endpoints."
+        },
+        "dependencies": "The target uses Mathlib's Hermitian real eigenvalues, complete homogeneous symmetric polynomials, real powers and permutations. The original graph norm is in §1.1. The proof fixes TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1, using MultipartiteCHS.Result.result and the spectral recurrence to show invariance under changing the labels of the parts.",
+        "domains": "The counts r, n, m and a i are natural numbers, with 2 ≤ r ≤ n, m ≥ 1 and every a i positive. The finite vertex set is the disjoint union of r parts with total size n. The adjacency eigenvalues and CHS norm are real.",
+        "evidence": {
+          "audit_sha256": "c418f26800ac7a06ddde04ea43bca9fbb30abc0c5e7a3a2ddf15cce3cd83dda9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f3734ddafe53b240c16ac29f21ef4e80c4c33c74eb339cd77dcb3bad62191fb"
+        },
+        "nonvacuity": "The concentrated sizes sum to (n − r + 1) + (r − 1) = n. The balanced sizes sum to r times the quotient plus the remainder, equal to n, and the quotient is at least one. Both endpoint vectors are admissible for every allowed r and n. For example, r = 2 and n = 4 yields the distinct size multisets {3, 1} and {2, 2}.",
+        "preparer": "site-publication-8efd849c59abe6668c88e2e1d749a27780692691",
+        "reviewer": "site-review-3nLyQUEeFgt7nO40UhmBs8tZwhuvjQqY73zgTikJRvc",
+        "source_sha256": "ab210e96a3efbd4567ab9b40891956d2ecc948677ff299f17768c4c54ad63f62",
+        "target_digest": "0ae5188c9e2ce81e03490f9728be5021e15d7ac1be8e430fe99c666288537181"
+      },
       "source": {
         "authors": [
           "Ángel Chávez",
@@ -40,7 +64,7 @@
         "revision": "8efd849c59abe6668c88e2e1d749a27780692691",
         "sha256": "ab210e96a3efbd4567ab9b40891956d2ecc948677ff299f17768c4c54ad63f62"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0ae5188c9e2ce81e03490f9728be5021e15d7ac1be8e430fe99c666288537181"
     }
   }
