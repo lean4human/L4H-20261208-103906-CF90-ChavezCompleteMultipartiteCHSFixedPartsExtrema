@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertex count $n$, part count $r$ and degree parameter $m$ are integers with $2\\le r\\le n$ and $m\\ge 1$.",
+      "id": "counts",
+      "lean_fragment": "∀ (r n m : ℕ), 2 ≤ r → r ≤ n → 1 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The part sizes $a_1,\\ldots,a_r$ are positive integers with $\\sum_{i=1}^{r} a_i=n$.",
+      "id": "part-sizes",
+      "lean_fragment": "(∀ i, 0 < a i) ∧ ∑ i, a i = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two vertices are adjacent exactly when they lie in different parts.",
+      "id": "adjacency",
+      "lean_fragment": "Matrix.of fun x y => if x.1 = y.1 then 0 else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|G\\|_{2m}=h_{2m}(\\lambda_1,\\ldots,\\lambda_n)^{1/(2m)},",
+      "id": "chs-norm",
+      "lean_fragment": "(MvPolynomial.eval (multipartiteAdjacency_isHermitian a).eigenvalues\n    (MvPolynomial.hsymm (MultipartiteVertex a) ℝ d)) ^ ((1 : ℝ) / d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both endpoint graphs must belong to the family.",
+      "id": "attainment",
+      "lean_fragment": "multipartiteAdmissible n c ∧ multipartiteAdmissible n b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|G_{\\min}\\|_{2m}\\le \\|G\\|_{2m}\\le \\|G_{\\max}\\|_{2m},\n$$\n\nwith equality in each bound exactly when the multiset of part sizes agrees with that of the corresponding endpoint?",
+      "id": "bounds-and-equality",
+      "lean_fragment": "(multipartiteChsNorm c (2 * m) ≤ multipartiteChsNorm a (2 * m) ∧\n          (multipartiteChsNorm a (2 * m) = multipartiteChsNorm c (2 * m) ↔\n            multipartiteSameParts a c)) ∧\n        (multipartiteChsNorm a (2 * m) ≤ multipartiteChsNorm b (2 * m) ∧\n          (multipartiteChsNorm a (2 * m) = multipartiteChsNorm b (2 * m) ↔\n            multipartiteSameParts a b))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8efd849c59abe6668c88e2e1d749a27780692691",
+  "reading": {
+    "en": {
+      "contribution": "At each prescribed order, part count and positive even norm degree, the concentrated and balanced part sizes are the attained extrema, with equality classified by their part multisets.",
+      "credit": "Ángel Chávez, Sarah Fullerton, Sam LaFortune, Keyron Linarez, Nethmin Liyanage, Justin Son and Tyler Ting are the authors as printed in the fixed v3 manuscript. The question already appears in the 8 November 2023 v1 preprint, which credits Matilda LaFortune. Proposition 3.6(b) gives the two-part formula. Proposition 7.1 gives the closed-walk expansion, and Theorem 1.11(a) gives the complete-graph upper bound. Bouthat, Chávez and Sheng's arXiv:2606.17356v1, §4.1, Theorem 4.2 gives the balanced upper endpoint for connected bipartite graphs. TrureTuring's pinned MultipartiteCHS.Result.result gives the fixed-part-count bounds and both necessary equality conditions. The Lean adaptation proves admissibility and the equality converses.",
+      "motivation": "Problem 3 extends graph CHS norm extremization from connected graphs and trees to other graph families, including complete multipartite graphs.",
+      "statement": "For a complete $r$-partite graph $G$ with adjacency eigenvalues $\\lambda_1,\\ldots,\\lambda_n$ counted with multiplicity, its complete homogeneous symmetric (CHS) norm is\n\n$$\n\\|G\\|_{2m}=h_{2m}(\\lambda_1,\\ldots,\\lambda_n)^{1/(2m)},\n$$\n\nwhere $h_{2m}$ is the complete homogeneous symmetric polynomial of degree $2m$. For fixed $n,r,m$, let $G_{\\min}$ have one part of size $n-r+1$ and $r-1$ singleton parts. Let $G_{\\max}$ have $s$ parts of size $q+1$ and $r-s$ parts of size $q$, where $q=\\lfloor n/r\\rfloor$ and $s=n\\bmod r$.\n\nIs it true that for every admissible $G$,\n\n$$\n\\|G_{\\min}\\|_{2m}\\le \\|G\\|_{2m}\\le \\|G_{\\max}\\|_{2m},\n$$\n\nwith equality in each bound exactly when the multiset of part sizes agrees with that of the corresponding endpoint? Both endpoint graphs must belong to the family.",
+      "title": "Chávez et al. Problem 3 on CHS norm extrema of complete multipartite graphs with a fixed part count"
+    },
+    "zh": {
+      "contribution": "对每个允许的阶数、部数和正偶次数，给出集中配置的极小图和平衡配置的极大图，并以部大小多重集刻画两侧的全部取等情形。",
+      "credit": "固定 v3 的题首页署名为 Ángel Chávez、Sarah Fullerton、Sam LaFortune、Keyron Linarez、Nethmin Liyanage、Justin Son 和 Tyler Ting。问题 3 已见于 2023 年 11 月 8 日的 v1，首版写 Matilda LaFortune。原论文命题 3.6(b) 给出两部情形公式，命题 7.1 给出闭游走展开。TrureTuring 固定声明证明两侧界和取等的必要条件，Lean 适配证明端点可达及取等的充分条件。",
+      "motivation": "问题 3 将图的 CHS 范数极值问题扩展到完全多部图等图族。固定部数后，可以比较同一阶数下的不同部大小配置。",
+      "statement": "设完全 $r$ 部图 $G$ 的邻接矩阵特征值为 $\\lambda_1,\\ldots,\\lambda_n$，按重数计。其完全齐次对称（CHS）范数定义为\n\n$$\n\\|G\\|_{2m}=h_{2m}(\\lambda_1,\\ldots,\\lambda_n)^{1/(2m)},\n$$\n\n其中 $h_{2m}$ 是 $2m$ 次完全齐次对称多项式。固定 $n,r,m$，设 $G_{\\min}$ 有一个大小为 $n-r+1$ 的部和 $r-1$ 个单点部。设 $G_{\\max}$ 有 $s$ 个大小为 $q+1$ 的部和 $r-s$ 个大小为 $q$ 的部，其中 $q=\\lfloor n/r\\rfloor$，$s=n\\bmod r$。\n\n是否对每个满足假设的 $G$ 均有\n\n$$\n\\|G_{\\min}\\|_{2m}\\le \\|G\\|_{2m}\\le \\|G_{\\max}\\|_{2m},\n$$\n\n且每侧取等当且仅当该图的部大小多重集与对应端点图相同？两个端点图均须属于该图族。",
+      "title": "Chávez 等人的问题 3 中固定部数的完全多部图的完全齐次对称范数极值"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-103906-CF90-ChavezCompleteMultipartiteCHSFixedPartsExtrema",
+  "review_scope": {
+    "boundary_cases": "At r = n the endpoints coincide and all parts are singletons. At r = 2 the family is complete bipartite. If n is divisible by r every balanced part has size n / r. At m = 1 the degree is two. All these cases are included.",
+    "correspondence": {
+      "conclusion": "The concentrated graph attains the lower endpoint and the balanced graph attains the upper endpoint. Each bound is an equality exactly for the corresponding part-size multiset.",
+      "correspondence": "Every complete multipartite graph with the prescribed positive sizes is represented up to vertex relabeling by the disjoint union model. Permuting the parts preserves the spectrum and the norm. The exact frozen Lean bytes express each clause of the frozen statement.",
+      "definitions": "Complete multipartite adjacency, adjacency eigenvalues with multiplicity, the complete homogeneous polynomial, and its positive even root agree with the source definitions.",
+      "hypotheses": "The counts r, n, m and a i are natural numbers, with 2 ≤ r ≤ n, m ≥ 1 and every a i positive. The finite vertex set is the disjoint union of r parts with total size n. The adjacency eigenvalues and CHS norm are real.",
+      "reviewer": "site-review-3nLyQUEeFgt7nO40UhmBs8tZwhuvjQqY73zgTikJRvc",
+      "scope": "The frozen manuscript explicitly fixes the positive part count r in the complete multipartite family of Problem 3. Its endpoint classification addresses every n ≥ r ≥ 2 and each positive even degree. The source notes describe the variable-part-count extrema in prose. Problem 1, Problem 2, and the regular and unicyclic graph families in Problem 3 have separate scopes.",
+      "source_statement": "arXiv:2311.04689v3, §8 Problem 3, p. 15, and §1.1 Theorem 1.4, p. 2. Problem 3 asks for CHS extrema in graph families including complete multipartite graphs. The frozen statement specifies fixed-order and fixed-part-count endpoints."
+    },
+    "dependencies": "The target uses Mathlib's Hermitian real eigenvalues, complete homogeneous symmetric polynomials, real powers and permutations. The original graph norm is in §1.1. The proof fixes TrureTuring commit 319003fd4fb142c40fd66dcc33ac1295944461b1, using MultipartiteCHS.Result.result and the spectral recurrence to show invariance under changing the labels of the parts.",
+    "domains": "The counts r, n, m and a i are natural numbers, with 2 ≤ r ≤ n, m ≥ 1 and every a i positive. The finite vertex set is the disjoint union of r parts with total size n. The adjacency eigenvalues and CHS norm are real.",
+    "nonvacuity": "The concentrated sizes sum to (n − r + 1) + (r − 1) = n. The balanced sizes sum to r times the quotient plus the remainder, equal to n, and the quotient is at least one. Both endpoint vectors are admissible for every allowed r and n. For example, r = 2 and n = 4 yields the distinct size multisets {3, 1} and {2, 2}.",
+    "preparer": "site-publication-8efd849c59abe6668c88e2e1d749a27780692691",
+    "reviewer": "site-review-3nLyQUEeFgt7nO40UhmBs8tZwhuvjQqY73zgTikJRvc",
+    "source_sha256": "ab210e96a3efbd4567ab9b40891956d2ecc948677ff299f17768c4c54ad63f62",
+    "target_digest": "0ae5188c9e2ce81e03490f9728be5021e15d7ac1be8e430fe99c666288537181"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ángel Chávez",
+      "Sarah Fullerton",
+      "Sam LaFortune",
+      "Keyron Linarez",
+      "Nethmin Liyanage",
+      "Justin Son",
+      "Tyler Ting"
+    ],
+    "locator": "arXiv:2311.04689v3, §8, Problem 3 (p. 15), complete multipartite branch with the part count fixed. CHS norm definition in §1.1 (p. 2).",
+    "path": "README.md",
+    "prior_credit": "Chávez, Fullerton, LaFortune, Linarez, Liyanage, Son and Ting posed Problem 3 and proved the closed-walk expansion in Proposition 7.1 and the universal connected-graph upper bound in Theorem 1.11(a). Proposition 3.6(b) in their paper gives the norm of complete bipartite graphs and implies both endpoints for two parts. Bouthat, Chávez and Sheng also give the balanced upper endpoint over all connected bipartite graphs in Theorem 4.2. TrureTuring proves both fixed-part-count bounds and the two necessary equality conditions in MultipartiteCHS.Result.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1. The Lean adaptation verifies endpoint admissibility and equality under relabeling of parts.",
+    "revision": "8efd849c59abe6668c88e2e1d749a27780692691",
+    "sha256": "ab210e96a3efbd4567ab9b40891956d2ecc948677ff299f17768c4c54ad63f62"
+  },
+  "source_digest": "ab210e96a3efbd4567ab9b40891956d2ecc948677ff299f17768c4c54ad63f62",
+  "sources": {
+    "README.md": {
+      "sha256": "ab210e96a3efbd4567ab9b40891956d2ecc948677ff299f17768c4c54ad63f62"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen scoped BigOperators\n\nabbrev MultipartiteVertex {r : ℕ} (a : Fin r → ℕ) := Σ i : Fin r, Fin (a i)\n\ndef multipartiteAdjacency {r : ℕ} (a : Fin r → ℕ) :\n    Matrix (MultipartiteVertex a) (MultipartiteVertex a) ℝ :=\n  Matrix.of fun x y => if x.1 = y.1 then 0 else 1\n\nprivate theorem multipartiteAdjacency_isHermitian {r : ℕ} (a : Fin r → ℕ) :\n    (multipartiteAdjacency a).IsHermitian := by\n  classical\n  apply Matrix.IsHermitian.ext\n  intro x y\n  simp [multipartiteAdjacency, eq_comm]\n\nnoncomputable def multipartiteChsNorm {r : ℕ} (a : Fin r → ℕ) (d : ℕ) : ℝ :=\n  (MvPolynomial.eval (multipartiteAdjacency_isHermitian a).eigenvalues\n    (MvPolynomial.hsymm (MultipartiteVertex a) ℝ d)) ^ ((1 : ℝ) / d)\n\ndef multipartiteConcentrated (r n : ℕ) : Fin r → ℕ :=\n  fun i => if (i : ℕ) = 0 then n - r + 1 else 1\n\ndef multipartiteBalanced (r n : ℕ) : Fin r → ℕ :=\n  fun i => n / r + if (i : ℕ) < n % r then 1 else 0\n\ndef multipartiteAdmissible {r : ℕ} (n : ℕ) (a : Fin r → ℕ) : Prop :=\n  (∀ i, 0 < a i) ∧ ∑ i, a i = n\n\ndef multipartiteSameParts {r : ℕ} (a b : Fin r → ℕ) : Prop :=\n  ∃ σ : Equiv.Perm (Fin r), a = b ∘ σ\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r n m : ℕ), 2 ≤ r → r ≤ n → 1 ≤ m →\n    let c := multipartiteConcentrated r n\n    let b := multipartiteBalanced r n\n    multipartiteAdmissible n c ∧ multipartiteAdmissible n b ∧\n      ∀ a : Fin r → ℕ, multipartiteAdmissible n a →\n        (multipartiteChsNorm c (2 * m) ≤ multipartiteChsNorm a (2 * m) ∧\n          (multipartiteChsNorm a (2 * m) = multipartiteChsNorm c (2 * m) ↔\n            multipartiteSameParts a c)) ∧\n        (multipartiteChsNorm a (2 * m) ≤ multipartiteChsNorm b (2 * m) ∧\n          (multipartiteChsNorm a (2 * m) = multipartiteChsNorm b (2 * m) ↔\n            multipartiteSameParts a b))\n",
+    "state": "preparing",
+    "target_digest": "0ae5188c9e2ce81e03490f9728be5021e15d7ac1be8e430fe99c666288537181"
+  },
+  "target_id": "proposition"
+}
